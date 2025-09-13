@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>My Songs — Player</title>
+
+  <!-- Poppins font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <h1 class="logo">My Songs</h1>
+      <nav class="nav">
+        <a href="#" class="nav-link">Home</a>
+        <a href="#" class="nav-link">My Playlist</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="pages container">
+    <section class="player-card">
+      <div class="left">
+        <div class="cover" id="cover">🎤</div>
+        <div class="track-info">
+          <div id="title" class="title">No song selected</div>
+          <div id="artist" class="artist">—</div>
+        </div>
+      </div>
+
+      <div class="controls">
+        <audio id="audio" preload="metadata"></audio>
+
+        <div class="buttons">
+          <button id="prev" title="Previous">⏮</button>
+          <button id="play" title="Play / Pause">▶️</button>
+          <button id="next" title="Next">⏭</button>
+        </div>
+
+        <div class="progress-wrap">
+          <input id="seek" type="range" min="0" max="100" value="0" />
+          <div class="time">
+            <span id="current">0:00</span> / <span id="duration">0:00</span>
+          </div>
+        </div>
+
+        <div class="bottom-row">
+          <div class="left-controls">
+            <label class="vol">
+              🔈
+              <input id="volume" type="range" min="0" max="1" step="0.01" value="1" />
+            </label>
+            <button id="shuffle" title="Shuffle">🔀</button>
+            <button id="repeat" title="Repeat">🔁</button>
+          </div>
+
+          <div class="right-controls">
+            <!-- Add song via file input -->
+            <label class="upload-btn">
+              ➕ Add Song
+              <input id="fileInput" type="file" accept="audio/*" multiple>
+            </label>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="playlist-card">
+      <h2>Playlist</h2>
+      <ul id="playlist" class="playlist"></ul>
+
+      <div class="hint">
+        Drag & drop audio files here, or use "Add Song".<br>
+        To permanently host songs, upload them to your webserver or a CDN and use the file URLs in the `songs` array in <code>app.js</code>.
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">Made with ❤️ — Neelkanth</div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
